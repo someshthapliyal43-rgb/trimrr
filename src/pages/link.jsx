@@ -1,4 +1,5 @@
 import DeviceStats from "@/components/device-stats";
+import {SITE_URL} from "@/lib/site-url";
 import Location from "@/components/location-stats";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
@@ -64,7 +65,7 @@ const LinkPage = () => {
   if (url) {
     link = url?.custom_url ? url?.custom_url : url.short_url;
   }
-  const shortUrl = `${window.location.origin}/${link}`;
+  const shortUrl = SITE_URL + link;
 
   return (
     <>

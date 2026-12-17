@@ -5,9 +5,10 @@ import {Button} from "./ui/button";
 import useFetch from "@/hooks/use-fetch";
 import {deleteUrl} from "@/db/apiUrls";
 import {BeatLoader} from "react-spinners";
+import {SITE_URL} from "@/lib/site-url";
 
 const LinkCard = ({url = [], fetchUrls}) => {
-  const shortUrl = `${window.location.origin}/${url?.custom_url || url?.short_url}`;
+  const shortUrl = SITE_URL + (url?.custom_url || url?.short_url);
   const downloadImage = () => {
     const imageUrl = url?.qr;
     const fileName = url?.title; // Desired file name for the downloaded image

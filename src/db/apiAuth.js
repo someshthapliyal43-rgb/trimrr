@@ -1,4 +1,5 @@
 import supabase, {supabaseUrl} from "./supabase";
+import {SITE_URL} from "@/lib/site-url";
 
 export async function login({email, password}) {
   const {data, error} = await supabase.auth.signInWithPassword({
@@ -24,6 +25,7 @@ export async function signup({name, email, password, profile_pic}) {
     email,
     password,
     options: {
+      emailRedirectTo: SITE_URL,
       data: {
         name,
         profile_pic: `${supabaseUrl}/storage/v1/object/public/profile_pic/${fileName}`,
